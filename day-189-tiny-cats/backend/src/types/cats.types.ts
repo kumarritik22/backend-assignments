@@ -10,4 +10,6 @@ export interface ICat extends Document {
     energyLevel: string;
     image: string;
     color: string;
+    createdAt?: Date;
+    updatedAt?: Date;
 };
