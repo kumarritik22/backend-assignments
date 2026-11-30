@@ -14,3 +14,23 @@ export const getAllCatsService = async () => {
 export const getSingleCatService = async (id: string) => {
     return await catModel.findById(id);
 };
+
+// Search cats service
+export const searchCatsService = async (query: string) => {
+    return await catModel.find({
+        $or:[
+            {
+                name: {
+                    $regex: query,
+                    $options: "i"
+                },
+            },
+            {
+                breed: {
+                    $regex: query,
+                    $options: "i"
+                },
+            },
+        ]
+    });
+};

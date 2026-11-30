@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { createCatService, getAllCatsService, getSingleCatService } from "../services/cat.service.ts";
+import { createCatService, getAllCatsService, getSingleCatService, searchCatsService } from "../services/cat.service.ts";
 
 export const createCatController = async (req: Request, res: Response) => {
     const result = await createCatService(req.body);
@@ -24,6 +24,18 @@ export const getSingleCatController = async (req: Request, res: Response) => {
     return res.status(200).json({
         success: true,
         message: "Single cat fetched successfully",
+        data: result
+    });
+};
+
+export const searchCatsController = async (req: Request, res: Response) => {
+    const q = req.query.q as string;
+
+    const result = await searchCatsService(q);
+
+    return res.status(200).json({
+        success: true,
+        message: "Searched cats successfully",
         data: result
     });
 };
