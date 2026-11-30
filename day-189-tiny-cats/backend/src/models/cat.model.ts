@@ -28,7 +28,7 @@ const catSchema = new mongoose.Schema<ICat>({
     },
     energyLevel: {
         type: String,
-        required: true
+        enum: ["Low", "Medium", "High"]
     },
     image: {
         type: String,

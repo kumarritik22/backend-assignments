@@ -20,7 +20,10 @@ export const getAllCatsController = async (req: Request, res: Response) => {
 };
 
 export const getSingleCatController = async (req: Request, res: Response) => {
-    const result = await getSingleCatService(req.body);
+    const id = req.params.id as string;
+
+    const result = await getSingleCatService(id);
+    
     return res.status(200).json({
         success: true,
         message: "Single cat fetched successfully",
