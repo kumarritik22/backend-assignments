@@ -34,3 +34,11 @@ export const searchCatsService = async (query: string) => {
         ]
     });
 };
+
+// Recommend cats service
+export const recommendCatsService = async (kidsFriendly: boolean, apartmentFriendly: boolean) => {
+    return await catModel.find({
+        kidsFriendly,
+        apartmentFriendly
+    });
+};

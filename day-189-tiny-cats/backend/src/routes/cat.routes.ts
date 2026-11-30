@@ -1,5 +1,5 @@
 import express from "express";
-import { createCatController, getAllCatsController, getSingleCatController, searchCatsController } from "../controller/cat.controller.ts";
+import { createCatController, getAllCatsController, getSingleCatController, recommendCatsController, searchCatsController } from "../controller/cat.controller.ts";
 
 const router = express.Router();
 
@@ -10,5 +10,7 @@ router.get("/", getAllCatsController);
 router.get("/:id", getSingleCatController);
 
 router.get("/search/all", searchCatsController);
+
+router.post("/recommend", recommendCatsController);
 
 export default router;
