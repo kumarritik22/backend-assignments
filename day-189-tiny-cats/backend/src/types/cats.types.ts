@@ -12,8 +12,4 @@ export interface ICat extends Document {
     color: string;
     createdAt?: Date;
     updatedAt?: Date;
-    summerFriendly: boolean;
-    winterFriendly: boolean;
-    foodie: boolean;
-    maintainsHygiene: boolean;
 };
