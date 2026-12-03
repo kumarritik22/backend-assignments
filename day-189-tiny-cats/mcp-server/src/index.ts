@@ -1,5 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/server";
-import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import * as z from "zod/v4";
 import { recommendCatsTool } from "./tools/recommendCats.tool.ts";
 
@@ -33,4 +33,8 @@ server.registerTool(
     }
 );
 
-console.log("Tiny cats mcp running...");
+const transporter = new StdioServerTransport();
+
+await server.connect(transporter);
+
+console.error("Tiny cats mcp running...");
