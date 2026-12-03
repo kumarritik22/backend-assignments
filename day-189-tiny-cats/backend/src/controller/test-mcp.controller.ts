@@ -15,7 +15,13 @@ export const testMcpController = async (req: Request, res: Response) => {
         }
     });
 
-    const catsData = result.content[0].text;
+    const textContent = result.content?.[0];
+
+    if (!textContent || textContent.type !== "text") {
+        throw new Error("No text content received from MCP tool");
+    }
+
+    const catsData = textContent.text;
 
     const prompt = `
         Available cats: ${catsData}
