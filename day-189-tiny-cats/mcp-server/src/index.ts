@@ -1,9 +1,36 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
-import { z } from "zod";
+import * as z from "zod/v4";
+import { recommendCatsTool } from "./tools/recommendCats.tool.ts";
 
 // Create server instance
 const server = new McpServer({
     name: "tiny-cats",
     version: "1.0.0",
 });
+
+server.registerTool(
+    "recommend_cats",
+    {
+        title: "recommend_cats",
+        description: "Recommend a best cat breed based on inputs provided to you.",
+        inputSchema: z.object({
+            kidsFriendly: z.boolean(),
+            apartmentFriendly: z.boolean(),
+        }),
+    },
+    async ({ kidsFriendly, apartmentFriendly }) => {
+        const result = await recommendCatsTool(kidsFriendly, apartmentFriendly);
+
+        return {
+            content: [
+                {
+                    type: "text",
+                    text: JSON.stringify(result),
+                },
+            ],
+        };
+    }
+);
+
+console.log("Tiny cats mcp running...");
