@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import * as z from "zod/v4";
-import { recommendCatsTool } from "./tools/recommendCats.tool.ts";
+import { getAllCatsTool, recommendCatsTool } from "./tools/recommendCats.tool.ts";
 
 // Create server instance
 const server = new McpServer({
@@ -21,6 +21,26 @@ server.registerTool(
     },
     async ({ kidsFriendly, apartmentFriendly }) => {
         const result = await recommendCatsTool(kidsFriendly, apartmentFriendly);
+
+        return {
+            content: [
+                {
+                    type: "text",
+                    text: JSON.stringify(result),
+                },
+            ],
+        };
+    }
+);
+
+server.registerTool(
+    "get_all_cats",
+    {
+        title: "all cats",
+        description: "All cats data",
+    },
+    async () => {
+        const result = await getAllCatsTool();
 
         return {
             content: [
