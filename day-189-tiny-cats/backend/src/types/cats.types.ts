@@ -14,5 +14,6 @@ export interface ICat extends Document {
     updatedAt?: Date;
     category: string;
     ethinicity: string;
+    intelligenceLevel: string;
     
 };
