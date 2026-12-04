@@ -12,4 +12,7 @@ export interface ICat extends Document {
     color: string;
     createdAt?: Date;
     updatedAt?: Date;
+    category: string;
+    ethinicity: string;
+    
 };
