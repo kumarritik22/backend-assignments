@@ -11,9 +11,5 @@ export interface ICat extends Document {
     image: string;
     color: string;
     createdAt?: Date;
-    updatedAt?: Date;
-    category: string;
-    ethinicity: string;
-    intelligenceLevel: string;
-    
+    updatedAt?: Date; 
 };
