@@ -12,4 +12,5 @@ export interface ICat extends Document {
     color: string;
     createdAt?: Date;
     updatedAt?: Date;
+    AiUnderstanding: string;
 };
