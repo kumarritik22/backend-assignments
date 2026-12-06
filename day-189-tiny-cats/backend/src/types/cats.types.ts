@@ -13,4 +13,5 @@ export interface ICat extends Document {
     createdAt?: Date;
     updatedAt?: Date;
     AiUnderstanding: string;
+    languageUnderstanding: string;
 };
