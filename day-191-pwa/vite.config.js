@@ -12,7 +12,21 @@ export default defineConfig({
       short_name: "Action manager",
       description: "List of actions",
       theme_color: "#ffff",
-      background_color: "#ffff"
+      background_color: "#ffff",
+      icons: [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "/pwa-512x512.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
     }
   })],
 })
