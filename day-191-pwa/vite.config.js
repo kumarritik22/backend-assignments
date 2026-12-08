@@ -12,7 +12,7 @@ export default defineConfig({
       short_name: "Action manager",
       description: "List of actions",
       theme_color: "#ffff",
-      background_color: "#1111"
+      background_color: "#ffff"
     }
   })],
 })
